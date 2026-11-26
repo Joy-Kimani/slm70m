@@ -29,7 +29,7 @@ RUN pip install --no-cache-dir --no-index --find-links=/wheels -r requirements.t
 COPY app ./app
 COPY model ./model
 
-ENV MODEL_PATH=model/slm70m-q8_0.gguf
+ENV MODEL_PATH=model/slm70m-q4_0.gguf
 
 USER appuser
 EXPOSE 8000

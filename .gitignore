@@ -32,3 +32,6 @@ Thumbs.db
 
 model/*.gguf
 !model/slm70m-q4_0.gguf
+
+model/*.gguf
+!model/slm70m-q4_0.gguf

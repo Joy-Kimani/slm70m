@@ -3,7 +3,7 @@ import os
 from llama_cpp import Llama
 
 # settings come from environment variables with defaults for local runs
-MODEL_PATH = os.getenv("MODEL_PATH", "model/slm70m-q8_0.gguf")
+MODEL_PATH = os.getenv("MODEL_PATH", "model/slm70m-q4_0.gguf")
 # trained with 256
 N_CTX = int(os.getenv("N_CTX", "256"))
 N_THREADS = int(os.getenv("N_THREADS", "2"))
