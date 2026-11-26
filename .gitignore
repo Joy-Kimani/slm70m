@@ -1,0 +1,34 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables & secrets (CRITICAL)
+.env
+.env.local
+*.pem
+*.key
+
+# Distribution & build artifacts
+build/
+dist/
+*.egg-info/
+
+# Testing & coverage reports
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE & OS-specific files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+model/*.gguf
+!model/slm70m-q4_0.gguf
