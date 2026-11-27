@@ -2,6 +2,10 @@
 
 A small FastAPI service that serves a ~70M-parameter English language model, trained from scratch on TinyStories and run on CPU with llama.cpp (GGUF). It continues a short story prompt and is packaged as a single Docker image.
 
+**Live demo:** https://slm70m.onrender.com/docs
+
+Hosted on Render's free tier, which spins the service down after 15 minutes of inactivity. The first request after a quiet period can take around a minute while it wakes up and loads the model, and generation is slow on the free 0.1 CPU. Once the service is warm, requests are faster.
+
 ## Endpoints
 
 | Method | Path        | Description                          |
