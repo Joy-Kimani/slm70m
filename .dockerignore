@@ -5,5 +5,11 @@ __pycache__
 *.pyc
 *.ipynb
 .env
+.env.example
+.pytest_cache
+.vscode
 tests
+docs
 README.md
+model/*.gguf
+!model/slm70m-q4_0.gguf
