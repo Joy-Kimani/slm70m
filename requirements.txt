@@ -1,3 +1,6 @@
-fastapi
-llama-cpp-python
-uvicorn
+# fastapi
+# llama-cpp-python
+# uvicorn
+fastapi==0.165.0
+uvicorn==0.54.0
+llama-cpp-python==0.3.38
