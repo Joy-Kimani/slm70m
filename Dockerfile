@@ -9,7 +9,8 @@ WORKDIR /build
 # COPY requirements.txt .
 # RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
 COPY requirements.txt .
-RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
+RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt \
+    --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 
 # slim runtime image, no compilers
 FROM python:3.12-slim
