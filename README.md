@@ -1,6 +1,6 @@
 # TinyStories 70M API
 
-A small FastAPI service that serves a ~70M-parameter English language model, trained from scratch on TinyStories and run on CPU with llama.cpp (GGUF). It continues a short story prompt and is packaged as a single Docker image.
+A small FastAPI service that serves a 70M-parameter English language model, trained from scratch on TinyStories and run on CPU with llama.cpp (GGUF). It continues a short story prompt and is packaged as a single Docker image.
 
 **Live demo:** https://slm70m.onrender.com/docs
 
@@ -44,7 +44,7 @@ The response contains only the continuation, not the prompt.
 - Architecture: GPT-style, nanoGPT-derived, about 70M parameters
 - Training data: TinyStories
 - Training: 5000 steps on a Colab T4, final validation loss 1.3922
-- Format: GGUF, exported with llama.cpp. The image ships the `q8_0` version.
+- Format: GGUF, exported with llama.cpp. The image ships the `q4_0` version.
 
 ### Quantization comparison
 
@@ -56,7 +56,7 @@ Perplexity measured with `llama-perplexity` on 1000 TinyStories validation stori
 | q8_0    | 74.7 MB   | 3.5565     | 246.5             | 81.2                  | 132 MB   |
 | q4_0    | 45.0 MB   | 3.5853     | 270.6             | 109.0                 | 136 MB   |
 
-`q8_0` is essentially lossless against f16 at about half the size, so it is the default.
+`q8_0` is essentially lossless against f16 at about half the size, so it is the default.[i later went with `q4_0` better for uploading to github]
 
 ## Run locally
 
@@ -84,7 +84,7 @@ uvicorn app.main:app --port 8000
 | ------------ | ------------------------ | ---------------------------------------------------- |
 | `MODEL_PATH` | `model/slm70m-q8_0.gguf` | Path to the GGUF file                                |
 | `N_CTX`      | `256`                    | Context length (do not exceed the trained 256)       |
-| `N_THREADS`  | `2`                      | CPU threads used for inference                       |
+| `N_THREADS`  | `1`                      | CPU threads used for inference                       |
 | `PORT`       | `8000`                   | Port the server listens on inside the container      |
 
 ## Project structure
